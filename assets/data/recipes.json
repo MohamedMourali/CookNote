@@ -1,0 +1,440 @@
+[
+  {
+    "id": "r-001",
+    "title": "Salade de lentilles au citron",
+    "description": "Une entrée fraîche, nourrissante et économique.",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 20,
+    "servings": 2,
+    "image": "🥗",
+    "ingredients": [
+      { "name": "lentilles vertes cuites", "quantity": 250, "unit": "g" },
+      { "name": "citron", "quantity": 1, "unit": "pièce" },
+      { "name": "oignon rouge", "quantity": 0.5, "unit": "pièce" },
+      { "name": "huile d'olive", "quantity": 1, "unit": "c. à soupe" }
+    ],
+    "steps": [
+      "Rincer et égoutter les lentilles cuites.",
+      "Émincer l'oignon et presser le citron.",
+      "Mélanger avec l'huile, assaisonner et servir frais."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-002",
+    "title": "Velouté de carottes",
+    "description": "Un velouté doux avec des ingrédients du placard.",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 30,
+    "servings": 4,
+    "image": "🥕",
+    "ingredients": [
+      { "name": "carottes", "quantity": 600, "unit": "g" },
+      { "name": "pomme de terre", "quantity": 1, "unit": "pièce" },
+      { "name": "bouillon de légumes", "quantity": 800, "unit": "ml" },
+      { "name": "crème", "quantity": 10, "unit": "cl" }
+    ],
+    "steps": [
+      "Éplucher et couper les légumes en morceaux.",
+      "Cuire les légumes dans le bouillon pendant 20 minutes.",
+      "Mixer avec la crème jusqu'à obtenir une texture lisse."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-003",
+    "title": "Bruschettas tomate-basilic",
+    "description": "Des tartines croustillantes prêtes en quelques minutes.",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 2,
+    "image": "🍅",
+    "ingredients": [
+      { "name": "pain de campagne", "quantity": 4, "unit": "tranches" },
+      { "name": "tomates", "quantity": 2, "unit": "pièces" },
+      { "name": "basilic", "quantity": 6, "unit": "feuilles" },
+      { "name": "huile d'olive", "quantity": 1, "unit": "c. à soupe" }
+    ],
+    "steps": [
+      "Faire griller les tranches de pain.",
+      "Couper les tomates en dés et ciseler le basilic.",
+      "Garnir le pain, arroser d'huile et servir."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-004",
+    "title": "Omelette aux herbes",
+    "description": "Une entrée ou un repas express, riche en protéines.",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 12,
+    "servings": 2,
+    "image": "🍳",
+    "ingredients": [
+      { "name": "œufs", "quantity": 4, "unit": "pièces" },
+      { "name": "lait", "quantity": 2, "unit": "c. à soupe" },
+      { "name": "persil", "quantity": 1, "unit": "c. à soupe" },
+      { "name": "beurre", "quantity": 10, "unit": "g" }
+    ],
+    "steps": [
+      "Battre les œufs avec le lait et le persil.",
+      "Faire fondre le beurre dans une poêle chaude.",
+      "Cuire l'omelette à feu doux puis la plier."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-005",
+    "title": "Pâtes crémeuses aux champignons",
+    "description": "Un plat réconfortant à petit prix.",
+    "category": "plat",
+    "difficulty": "facile",
+    "durationMin": 25,
+    "servings": 2,
+    "image": "🍝",
+    "ingredients": [
+      { "name": "pâtes", "quantity": 180, "unit": "g" },
+      { "name": "champignons", "quantity": 200, "unit": "g" },
+      { "name": "crème", "quantity": 15, "unit": "cl" },
+      { "name": "ail", "quantity": 1, "unit": "gousse" }
+    ],
+    "steps": [
+      "Cuire les pâtes dans une grande casserole d'eau salée.",
+      "Faire revenir les champignons et l'ail émincé.",
+      "Ajouter la crème, puis mélanger avec les pâtes égouttées."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-006",
+    "title": "Riz sauté aux légumes",
+    "description": "Une recette anti-gaspillage pour les restes de riz.",
+    "category": "plat",
+    "difficulty": "facile",
+    "durationMin": 20,
+    "servings": 2,
+    "image": "🍚",
+    "ingredients": [
+      { "name": "riz cuit", "quantity": 300, "unit": "g" },
+      { "name": "petits pois", "quantity": 100, "unit": "g" },
+      { "name": "carotte", "quantity": 1, "unit": "pièce" },
+      { "name": "sauce soja", "quantity": 2, "unit": "c. à soupe" }
+    ],
+    "steps": [
+      "Couper la carotte en petits dés.",
+      "Faire revenir la carotte et les petits pois dans une poêle.",
+      "Ajouter le riz et la sauce soja, puis faire sauter 5 minutes."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-007",
+    "title": "Curry de pois chiches",
+    "description": "Un plat végétarien parfumé et riche en fibres.",
+    "category": "plat",
+    "difficulty": "facile",
+    "durationMin": 30,
+    "servings": 3,
+    "image": "🍛",
+    "ingredients": [
+      { "name": "pois chiches cuits", "quantity": 400, "unit": "g" },
+      { "name": "lait de coco", "quantity": 200, "unit": "ml" },
+      { "name": "tomates concassées", "quantity": 200, "unit": "g" },
+      { "name": "curry", "quantity": 2, "unit": "c. à café" }
+    ],
+    "steps": [
+      "Faire chauffer le curry dans une casserole avec un filet d'huile.",
+      "Ajouter les pois chiches, les tomates et le lait de coco.",
+      "Laisser mijoter 20 minutes et servir avec du riz."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-008",
+    "title": "Quiche aux épinards",
+    "description": "Une quiche simple qui se conserve très bien.",
+    "category": "plat",
+    "difficulty": "moyen",
+    "durationMin": 45,
+    "servings": 4,
+    "image": "🥧",
+    "ingredients": [
+      { "name": "pâte brisée", "quantity": 1, "unit": "pièce" },
+      { "name": "épinards", "quantity": 250, "unit": "g" },
+      { "name": "œufs", "quantity": 3, "unit": "pièces" },
+      { "name": "crème", "quantity": 20, "unit": "cl" }
+    ],
+    "steps": [
+      "Préchauffer le four à 180 °C et foncer un moule avec la pâte.",
+      "Faire tomber les épinards à la poêle et les égoutter.",
+      "Mélanger œufs et crème, verser sur les épinards et cuire 30 minutes."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-009",
+    "title": "Compote pommes-cannelle",
+    "description": "Un dessert maison sans sucre ajouté.",
+    "category": "dessert",
+    "difficulty": "facile",
+    "durationMin": 25,
+    "servings": 4,
+    "image": "🍎",
+    "ingredients": [
+      { "name": "pommes", "quantity": 5, "unit": "pièces" },
+      { "name": "eau", "quantity": 5, "unit": "cl" },
+      { "name": "cannelle", "quantity": 0.5, "unit": "c. à café" }
+    ],
+    "steps": [
+      "Éplucher et couper les pommes en petits morceaux.",
+      "Les cuire à couvert avec l'eau pendant 20 minutes.",
+      "Ajouter la cannelle et écraser selon la texture souhaitée."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-010",
+    "title": "Crêpes faciles",
+    "description": "La pâte classique pour un goûter convivial.",
+    "category": "dessert",
+    "difficulty": "facile",
+    "durationMin": 30,
+    "servings": 4,
+    "image": "🥞",
+    "ingredients": [
+      { "name": "farine", "quantity": 250, "unit": "g" },
+      { "name": "lait", "quantity": 50, "unit": "cl" },
+      { "name": "œufs", "quantity": 2, "unit": "pièces" },
+      { "name": "beurre fondu", "quantity": 20, "unit": "g" }
+    ],
+    "steps": [
+      "Fouetter la farine avec les œufs.",
+      "Verser le lait progressivement en mélangeant.",
+      "Cuire de fines crêpes dans une poêle légèrement beurrée."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-011",
+    "title": "Mug cake au chocolat",
+    "description": "Un gâteau individuel prêt en moins de dix minutes.",
+    "category": "dessert",
+    "difficulty": "facile",
+    "durationMin": 8,
+    "servings": 1,
+    "image": "🍫",
+    "ingredients": [
+      { "name": "farine", "quantity": 30, "unit": "g" },
+      { "name": "chocolat noir", "quantity": 25, "unit": "g" },
+      { "name": "lait", "quantity": 2, "unit": "c. à soupe" },
+      { "name": "sucre", "quantity": 1, "unit": "c. à soupe" }
+    ],
+    "steps": [
+      "Faire fondre le chocolat dans un mug avec le lait.",
+      "Ajouter farine et sucre, puis mélanger.",
+      "Cuire 60 à 80 secondes au micro-ondes."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-012",
+    "title": "Riz au lait vanillé",
+    "description": "Un dessert doux préparé avec peu d'ingrédients.",
+    "category": "dessert",
+    "difficulty": "moyen",
+    "durationMin": 40,
+    "servings": 4,
+    "image": "🍮",
+    "ingredients": [
+      { "name": "riz rond", "quantity": 100, "unit": "g" },
+      { "name": "lait", "quantity": 75, "unit": "cl" },
+      { "name": "sucre", "quantity": 40, "unit": "g" },
+      { "name": "extrait de vanille", "quantity": 1, "unit": "c. à café" }
+    ],
+    "steps": [
+      "Rincer rapidement le riz rond.",
+      "Chauffer le lait puis ajouter le riz et la vanille.",
+      "Cuire à feu doux 30 minutes en remuant, puis sucrer."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-013",
+    "title": "Citronnade maison",
+    "description": "Une boisson désaltérante à préparer à l'avance.",
+    "category": "boisson",
+    "difficulty": "facile",
+    "durationMin": 10,
+    "servings": 4,
+    "image": "🍋",
+    "ingredients": [
+      { "name": "citrons", "quantity": 3, "unit": "pièces" },
+      { "name": "eau", "quantity": 1, "unit": "l" },
+      { "name": "sucre", "quantity": 40, "unit": "g" },
+      { "name": "menthe", "quantity": 6, "unit": "feuilles" }
+    ],
+    "steps": [
+      "Presser les citrons et verser le jus dans une carafe.",
+      "Ajouter l'eau et le sucre, puis mélanger.",
+      "Ajouter la menthe et réserver au frais."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-014",
+    "title": "Smoothie banane-avoine",
+    "description": "Un petit-déjeuner rapide et rassasiant.",
+    "category": "boisson",
+    "difficulty": "facile",
+    "durationMin": 5,
+    "servings": 1,
+    "image": "🍌",
+    "ingredients": [
+      { "name": "banane", "quantity": 1, "unit": "pièce" },
+      { "name": "lait", "quantity": 200, "unit": "ml" },
+      { "name": "flocons d'avoine", "quantity": 20, "unit": "g" },
+      { "name": "miel", "quantity": 1, "unit": "c. à café" }
+    ],
+    "steps": [
+      "Éplucher la banane et la couper en rondelles.",
+      "Ajouter tous les ingrédients dans un blender.",
+      "Mixer jusqu'à obtenir une boisson homogène."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-015",
+    "title": "Chocolat chaud épicé",
+    "description": "Une boisson réconfortante pour les journées fraîches.",
+    "category": "boisson",
+    "difficulty": "facile",
+    "durationMin": 10,
+    "servings": 2,
+    "image": "☕",
+    "ingredients": [
+      { "name": "lait", "quantity": 400, "unit": "ml" },
+      { "name": "chocolat noir", "quantity": 50, "unit": "g" },
+      { "name": "cannelle", "quantity": 0.25, "unit": "c. à café" },
+      { "name": "sucre", "quantity": 1, "unit": "c. à café" }
+    ],
+    "steps": [
+      "Chauffer le lait à feu doux sans le faire bouillir.",
+      "Ajouter le chocolat en morceaux et fouetter.",
+      "Parfumer avec la cannelle et servir chaud."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-016",
+    "title": "Thé glacé à la pêche",
+    "description": "Un thé fruité qui remplace les boissons industrielles.",
+    "category": "boisson",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 4,
+    "image": "🧋",
+    "ingredients": [
+      { "name": "thé noir", "quantity": 2, "unit": "sachets" },
+      { "name": "pêche", "quantity": 2, "unit": "pièces" },
+      { "name": "eau", "quantity": 800, "unit": "ml" },
+      { "name": "miel", "quantity": 2, "unit": "c. à soupe" }
+    ],
+    "steps": [
+      "Infuser les sachets de thé dans l'eau chaude pendant 5 minutes.",
+      "Ajouter le miel puis laisser refroidir.",
+      "Ajouter les pêches en tranches et servir avec des glaçons."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-017",
+    "title": "Houmous express",
+    "description": "Une tartinade riche en protéines pour l'apéritif.",
+    "category": "snack",
+    "difficulty": "facile",
+    "durationMin": 10,
+    "servings": 4,
+    "image": "🧆",
+    "ingredients": [
+      { "name": "pois chiches cuits", "quantity": 250, "unit": "g" },
+      { "name": "tahini", "quantity": 2, "unit": "c. à soupe" },
+      { "name": "citron", "quantity": 0.5, "unit": "pièce" },
+      { "name": "huile d'olive", "quantity": 1, "unit": "c. à soupe" }
+    ],
+    "steps": [
+      "Égoutter les pois chiches et presser le citron.",
+      "Mixer avec le tahini, le citron et l'huile.",
+      "Ajouter un peu d'eau si nécessaire et servir avec du pain."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-018",
+    "title": "Pop-corn maison",
+    "description": "Un snack croustillant préparé à la casserole.",
+    "category": "snack",
+    "difficulty": "facile",
+    "durationMin": 8,
+    "servings": 2,
+    "image": "🍿",
+    "ingredients": [
+      { "name": "maïs à pop-corn", "quantity": 60, "unit": "g" },
+      { "name": "huile neutre", "quantity": 1, "unit": "c. à soupe" },
+      { "name": "sel", "quantity": 1, "unit": "pincée" }
+    ],
+    "steps": [
+      "Chauffer l'huile dans une casserole avec un grain de maïs.",
+      "Quand il éclate, ajouter le reste du maïs et couvrir.",
+      "Secouer régulièrement et retirer du feu quand les éclatements s'espacent."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-019",
+    "title": "Energy balls cacao",
+    "description": "Des bouchées énergétiques sans cuisson.",
+    "category": "snack",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 8,
+    "image": "🍪",
+    "ingredients": [
+      { "name": "flocons d'avoine", "quantity": 100, "unit": "g" },
+      { "name": "beurre de cacahuète", "quantity": 60, "unit": "g" },
+      { "name": "miel", "quantity": 2, "unit": "c. à soupe" },
+      { "name": "cacao non sucré", "quantity": 1, "unit": "c. à soupe" }
+    ],
+    "steps": [
+      "Mélanger tous les ingrédients dans un saladier.",
+      "Former des petites boules avec les mains.",
+      "Réserver au frais pendant 20 minutes avant de déguster."
+    ],
+    "vegetarian": true
+  },
+  {
+    "id": "r-020",
+    "title": "Chips de pita aux épices",
+    "description": "Des chips croustillantes à servir avec une tartinade.",
+    "category": "snack",
+    "difficulty": "facile",
+    "durationMin": 18,
+    "servings": 2,
+    "image": "🥨",
+    "ingredients": [
+      { "name": "pains pita", "quantity": 2, "unit": "pièces" },
+      { "name": "huile d'olive", "quantity": 1, "unit": "c. à soupe" },
+      { "name": "paprika", "quantity": 0.5, "unit": "c. à café" },
+      { "name": "sel", "quantity": 1, "unit": "pincée" }
+    ],
+    "steps": [
+      "Préchauffer le four à 180 °C.",
+      "Couper les pains pita en triangles et les mélanger avec l'huile et les épices.",
+      "Cuire 10 à 12 minutes jusqu'à ce qu'ils soient dorés."
+    ],
+    "vegetarian": true
+  }
+]
