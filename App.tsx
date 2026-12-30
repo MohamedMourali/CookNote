@@ -7,7 +7,7 @@ import { useAuthStore } from './src/store/useAuthStore';
 import { ThemeProvider, useTheme } from './src/theme/ThemeContext';
 
 function AppContent() {
-  const { isDark, palette } = useTheme();
+  const { isDark } = useTheme();
   const hasHydrated = useAuthStore(state => state.hasHydrated);
 
   useEffect(() => {
@@ -22,7 +22,6 @@ function AppContent() {
     <>
       <StatusBar
         barStyle={isDark ? 'light-content' : 'dark-content'}
-        backgroundColor={palette.background}
       />
       <RootNavigator />
     </>

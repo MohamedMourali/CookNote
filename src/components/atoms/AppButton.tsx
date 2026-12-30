@@ -46,14 +46,18 @@ export function AppButton({
       accessibilityRole="button"
       accessibilityState={{ disabled: Boolean(isDisabled), busy: loading }}
       disabled={isDisabled}
-      style={({ pressed }) => [
-        styles.button,
-        compact ? styles.compact : undefined,
-        { backgroundColor: pressed ? palette.primaryPressed : background },
-        variant === 'quiet' ? styles.quiet : undefined,
-        { opacity: isDisabled ? 0.55 : 1 },
-        style,
-      ]}
+      style={({ pressed }) => {
+        const customStyle =
+          typeof style === 'function' ? style({ pressed }) : style;
+        return [
+          styles.button,
+          compact ? styles.compact : undefined,
+          { backgroundColor: pressed ? palette.primaryPressed : background },
+          variant === 'quiet' ? styles.quiet : undefined,
+          { opacity: isDisabled ? 0.55 : 1 },
+          customStyle,
+        ];
+      }}
     >
       {loading ? (
         <ActivityIndicator color={foreground} />

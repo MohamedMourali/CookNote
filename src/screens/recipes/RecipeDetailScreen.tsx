@@ -19,7 +19,6 @@ import { useFavoritesStore } from '../../store/useFavoritesStore';
 import { useRecipesStore } from '../../store/useRecipesStore';
 import { useShoppingStore } from '../../store/useShoppingStore';
 import { useTheme } from '../../theme/ThemeContext';
-import type { Recipe } from '../../types';
 import { formatCategory, formatDifficulty } from '../../utils/formatters';
 import { scaleQuantity } from '../../utils/scaleQuantity';
 
@@ -35,7 +34,11 @@ export function RecipeDetailScreen({ route, navigation }: Props) {
   const userId = useAuthStore(state => state.user?.id);
   const favorite = useFavoritesStore(state => state.ids.includes(recipeId));
   const toggleFavorite = useFavoritesStore(state => state.toggleFavorite);
+  const removeFavorite = useFavoritesStore(state => state.removeFavorite);
   const addRecipe = useShoppingStore(state => state.addRecipe);
+  const deletePersonalRecipe = useRecipesStore(
+    state => state.deletePersonalRecipe,
+  );
   const [servings, setServings] = useState(recipe?.servings ?? 2);
 
   useEffect(() => {
@@ -81,6 +84,35 @@ export function RecipeDetailScreen({ route, navigation }: Props) {
 
   const isOwner =
     'ownerUserId' in recipe && recipe.ownerUserId === userId;
+  const confirmDelete = () => {
+    if (!userId) {
+      Alert.alert('Session expirée', 'Reconnecte-toi pour supprimer cette recette.');
+      return;
+    }
+
+    Alert.alert(
+      'Supprimer cette recette ?',
+      'Cette action est définitive. Les souvenirs déjà enregistrés resteront dans ton carnet.',
+      [
+        { text: 'Annuler', style: 'cancel' },
+        {
+          text: 'Supprimer',
+          style: 'destructive',
+          onPress: () => {
+            if (!deletePersonalRecipe(recipe.id, userId)) {
+              Alert.alert(
+                'Suppression impossible',
+                'Cette recette ne t’appartient pas ou a déjà été supprimée.',
+              );
+              return;
+            }
+            removeFavorite(recipe.id);
+            navigation.goBack();
+          },
+        },
+      ],
+    );
+  };
 
   return (
     <AppLayout
@@ -184,8 +216,8 @@ export function RecipeDetailScreen({ route, navigation }: Props) {
         ))}
       </View>
 
-      <View style={styles.actionRow}>
-        {isOwner ? (
+      {isOwner ? (
+        <View style={styles.actionRow}>
           <AppButton
             label="Modifier"
             variant="secondary"
@@ -194,15 +226,20 @@ export function RecipeDetailScreen({ route, navigation }: Props) {
               navigation.navigate('RecipeForm', { recipeId: recipe.id })
             }
           />
-        ) : null}
-        <AppButton
-          label="Ajouter au carnet"
-          style={styles.action}
-          onPress={() =>
-            navigation.navigate('JournalForm', { recipeId: recipe.id })
-          }
-        />
-      </View>
+          <AppButton
+            label="Supprimer"
+            variant="danger"
+            style={styles.action}
+            onPress={confirmDelete}
+          />
+        </View>
+      ) : null}
+      <AppButton
+        label="Ajouter au carnet"
+        onPress={() =>
+          navigation.navigate('JournalForm', { recipeId: recipe.id })
+        }
+      />
     </AppLayout>
   );
 }

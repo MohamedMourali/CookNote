@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
 import { AppButton } from '../../components/atoms/AppButton';
 import { AppText } from '../../components/atoms/AppText';
 import { Header } from '../../components/organisms/Header';
 import { RecipeList } from '../../components/organisms/RecipeList';
+import { AppLayout } from '../../components/templates/AppLayout';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useFavoritesStore } from '../../store/useFavoritesStore';
 import { useRecipesStore } from '../../store/useRecipesStore';
@@ -75,20 +76,29 @@ export function MyRecipesScreen() {
   );
 
   return (
-    <RecipeList
-      recipes={visibleRecipes}
-      onRecipePress={recipe =>
-        navigation.navigate('RecipeDetail', { recipeId: recipe.id })
-      }
-      isFavorite={recipeId => favoriteIds.includes(recipeId)}
-      ListHeaderComponent={header}
-      emptyTitle={segment === 'favorites' ? 'Aucun favori pour le moment' : 'Ton carnet est prêt'}
-      emptyMessage={
-        segment === 'favorites'
-          ? 'Ajoute une recette à tes favoris pour la retrouver ici.'
-          : 'Crée ta première recette et garde-la précieusement.'
-      }
-    />
+    <AppLayout
+      scroll={false}
+      contentStyle={{ flex: 1, paddingHorizontal: 0, paddingBottom: 0 }}
+    >
+      <RecipeList
+        recipes={visibleRecipes}
+        onRecipePress={recipe =>
+          navigation.navigate('RecipeDetail', { recipeId: recipe.id })
+        }
+        isFavorite={recipeId => favoriteIds.includes(recipeId)}
+        ListHeaderComponent={header}
+        emptyTitle={
+          segment === 'favorites'
+            ? 'Aucun favori pour le moment'
+            : 'Ton carnet est prêt'
+        }
+        emptyMessage={
+          segment === 'favorites'
+            ? 'Ajoute une recette à tes favoris pour la retrouver ici.'
+            : 'Crée ta première recette et garde-la précieusement.'
+        }
+      />
+    </AppLayout>
   );
 }
 

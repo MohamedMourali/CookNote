@@ -4,7 +4,6 @@ import { AppLayout } from '../../components/templates/AppLayout';
 import { RecipeList } from '../../components/organisms/RecipeList';
 import { ErrorState } from '../../components/molecules/ErrorState';
 import { useFavoritesStore } from '../../store/useFavoritesStore';
-import { useTheme } from '../../theme/ThemeContext';
 import { recipeRepository } from '../../repositories/recipeRepository';
 import type { AsyncStatus, Recipe } from '../../types';
 import { formatCategory } from '../../utils/formatters';
@@ -13,7 +12,6 @@ import type { RootStackParamList } from '../../navigation/types';
 type Props = NativeStackScreenProps<RootStackParamList, 'Category'>;
 
 export function CategoryScreen({ route, navigation }: Props) {
-  const { palette } = useTheme();
   const favorites = useFavoritesStore(state => state.ids);
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [status, setStatus] = useState<AsyncStatus>('idle');

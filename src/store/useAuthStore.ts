@@ -22,6 +22,7 @@ type AuthState = {
     confirmation: string,
   ) => Promise<boolean>;
   login: (email: string, password: string) => Promise<boolean>;
+  updateProfile: (name: string, email: string) => boolean;
   logout: () => void;
   clearError: () => void;
   setHasHydrated: (hasHydrated: boolean) => void;
@@ -42,6 +43,10 @@ function derivePasswordHash(password: string, salt: string): Promise<string> {
       (error, derivedKey) => {
         if (error) {
           reject(error);
+          return;
+        }
+        if (!derivedKey) {
+          reject(new Error('Le calcul du mot de passe n’a retourné aucun résultat.'));
           return;
         }
 
@@ -175,6 +180,54 @@ export const useAuthStore = create<AuthState>()(
           });
           return false;
         }
+      },
+
+      updateProfile: (name, email) => {
+        const user = get().user;
+        const normalizedName = name.trim();
+        const normalizedEmail = email.trim().toLocaleLowerCase('fr-FR');
+
+        if (!user) {
+          set({ error: 'Connecte-toi pour modifier ton profil.' });
+          return false;
+        }
+        if (!get().accounts.some(account => account.id === user.id)) {
+          set({ error: 'Le compte local est introuvable. Reconnecte-toi.' });
+          return false;
+        }
+        if (normalizedName.length < 2) {
+          set({ error: 'Le nom doit contenir au moins deux caractères.' });
+          return false;
+        }
+        if (!isEmail(normalizedEmail)) {
+          set({ error: 'Saisis une adresse e-mail valide.' });
+          return false;
+        }
+        if (
+          get().accounts.some(
+            account =>
+              account.id !== user.id && account.email === normalizedEmail,
+          )
+        ) {
+          set({ error: 'Un compte existe déjà avec cette adresse e-mail.' });
+          return false;
+        }
+
+        const updatedUser = {
+          ...user,
+          name: normalizedName,
+          email: normalizedEmail,
+        };
+        set(state => ({
+          user: updatedUser,
+          accounts: state.accounts.map(account =>
+            account.id === user.id
+              ? { ...account, name: normalizedName, email: normalizedEmail }
+              : account,
+          ),
+          error: null,
+        }));
+        return true;
       },
 
       logout: () => set({ user: null, error: null }),

@@ -1,11 +1,13 @@
 import React from 'react';
 import {
   Alert,
+  Pressable,
   StyleSheet,
   View,
 } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AppButton } from '../../components/atoms/AppButton';
+import { AppInput } from '../../components/atoms/AppInput';
 import { AppText } from '../../components/atoms/AppText';
 import { AppLayout } from '../../components/templates/AppLayout';
 import type { RootStackParamList } from '../../navigation/types';
@@ -20,6 +22,9 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Profile'>;
 export function ProfileScreen({ navigation }: Props) {
   const { palette, mode, setMode } = useTheme();
   const user = useAuthStore(state => state.user);
+  const authError = useAuthStore(state => state.error);
+  const clearAuthError = useAuthStore(state => state.clearError);
+  const updateProfile = useAuthStore(state => state.updateProfile);
   const logout = useAuthStore(state => state.logout);
   const favorites = useFavoritesStore(state => state.ids);
   const personalRecipes = useRecipesStore(state => state.personalRecipes);
@@ -31,6 +36,22 @@ export function ProfileScreen({ navigation }: Props) {
   const recipeCount = personalRecipes.filter(
     recipe => recipe.ownerUserId === user?.id,
   ).length;
+  const [isEditing, setIsEditing] = React.useState(false);
+  const [name, setName] = React.useState(user?.name ?? '');
+  const [email, setEmail] = React.useState(user?.email ?? '');
+
+  React.useEffect(() => {
+    setName(user?.name ?? '');
+    setEmail(user?.email ?? '');
+  }, [user?.email, user?.name]);
+
+  const saveProfile = () => {
+    clearAuthError();
+    if (updateProfile(name, email)) {
+      setIsEditing(false);
+      Alert.alert('Profil mis à jour', 'Tes informations ont été enregistrées.');
+    }
+  };
 
   const confirmLogout = () => {
     Alert.alert('Se déconnecter ?', 'Tes recettes et ton carnet restent enregistrés sur cet appareil.', [
@@ -56,7 +77,47 @@ export function ProfileScreen({ navigation }: Props) {
           <AppText variant="title">{user?.name ?? 'Cuisinier'}</AppText>
           <AppText variant="caption" muted>{user?.email}</AppText>
         </View>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => {
+            clearAuthError();
+            if (isEditing) {
+              setName(user?.name ?? '');
+              setEmail(user?.email ?? '');
+            }
+            setIsEditing(!isEditing);
+          }}
+        >
+          <AppText weight="700" style={{ color: palette.primary }}>
+            {isEditing ? 'Annuler' : 'Modifier'}
+          </AppText>
+        </Pressable>
       </View>
+      {isEditing ? (
+        <View style={styles.editForm}>
+          <AppInput
+            label="Nom"
+            value={name}
+            onChangeText={setName}
+            autoCapitalize="words"
+            maxLength={80}
+          />
+          <AppInput
+            label="Adresse e-mail"
+            value={email}
+            onChangeText={setEmail}
+            autoCapitalize="none"
+            keyboardType="email-address"
+            autoComplete="email"
+          />
+          {authError ? (
+            <AppText accessibilityRole="alert" style={{ color: palette.danger }}>
+              {authError}
+            </AppText>
+          ) : null}
+          <AppButton label="Enregistrer le profil" onPress={saveProfile} />
+        </View>
+      ) : null}
 
       <View style={styles.stats}>
         <StatCard label="Favoris" value={favorites.length} />
@@ -169,6 +230,9 @@ const styles = StyleSheet.create({
   profileInfo: {
     flex: 1,
     gap: 3,
+  },
+  editForm: {
+    gap: 12,
   },
   stats: {
     flexDirection: 'row',

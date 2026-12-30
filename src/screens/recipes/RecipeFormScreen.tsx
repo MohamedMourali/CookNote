@@ -130,7 +130,7 @@ export function RecipeFormScreen({ route, navigation }: Props) {
         includeBase64: true,
         maxWidth: 1600,
         maxHeight: 1600,
-        quality: 0.85,
+        quality: 0.8,
       });
       if (response.didCancel) {
         return;

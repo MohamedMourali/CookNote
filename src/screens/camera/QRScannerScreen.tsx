@@ -12,6 +12,7 @@ import { useIsFocused } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AppButton } from '../../components/atoms/AppButton';
 import { AppText } from '../../components/atoms/AppText';
+import { Loader } from '../../components/atoms/Loader';
 import { AppLayout } from '../../components/templates/AppLayout';
 import type { RootStackParamList } from '../../navigation/types';
 import { useRecipesStore } from '../../store/useRecipesStore';
@@ -26,12 +27,24 @@ export function QRScannerScreen({ navigation }: Props) {
   const { hasPermission, requestPermission } = useCameraPermission();
   const recipes = useRecipesStore(state => state.recipes);
   const personalRecipes = useRecipesStore(state => state.personalRecipes);
+  const recipeStatus = useRecipesStore(state => state.status);
+  const recipeError = useRecipesStore(state => state.error);
+  const loadRecipes = useRecipesStore(state => state.loadRecipes);
   const handledValue = useRef<string | null>(null);
   const [permissionError, setPermissionError] = useState<string | null>(null);
 
   useEffect(() => {
     handledValue.current = null;
   }, [isFocused]);
+
+  useEffect(() => {
+    if (
+      recipes.length === 0 &&
+      (recipeStatus === 'idle' || recipeStatus === 'success')
+    ) {
+      void loadRecipes();
+    }
+  }, [loadRecipes, recipeStatus, recipes.length]);
 
   const handleScan = useCallback(
     (barcodes: { rawValue: string | undefined }[]) => {
@@ -89,7 +102,19 @@ export function QRScannerScreen({ navigation }: Props) {
       scroll={false}
       contentStyle={styles.layout}
     >
-      {hasPermission ? (
+      {hasPermission &&
+      (recipeStatus === 'idle' || recipeStatus === 'loading') ? (
+        <Loader label="Chargement du catalogue local…" />
+      ) : null}
+      {hasPermission && recipeStatus === 'error' ? (
+        <View style={styles.permission}>
+          <AppText accessibilityRole="alert" style={{ color: palette.danger }}>
+            {recipeError ?? 'Le catalogue local ne peut pas être chargé.'}
+          </AppText>
+          <AppButton label="Réessayer" onPress={() => void loadRecipes()} />
+        </View>
+      ) : null}
+      {hasPermission && recipeStatus === 'success' && recipes.length > 0 ? (
         <View style={styles.scanner}>
           {isFocused ? (
             <CodeScanner
@@ -150,7 +175,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#171412',
   },
   target: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
   },

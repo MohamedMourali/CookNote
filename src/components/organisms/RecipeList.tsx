@@ -38,14 +38,16 @@ export function RecipeList({
       keyExtractor={recipe => recipe.id}
       contentContainerStyle={styles.content}
       columnWrapperStyle={styles.row}
-      ListHeaderComponent={ListHeaderComponent}
+      ListHeaderComponent={ListHeaderComponent ?? undefined}
       ListEmptyComponent={
-        <EmptyState
-          title={emptyTitle}
-          message={emptyMessage}
-          actionLabel={onRetry ? 'Réessayer' : undefined}
-          onAction={onRetry}
-        />
+        recipes.length === 0 ? (
+          <EmptyState
+            title={emptyTitle}
+            message={emptyMessage}
+            actionLabel={onRetry ? 'Réessayer' : undefined}
+            onAction={onRetry}
+          />
+        ) : undefined
       }
       renderItem={({ item }) => (
         <RecipeCard
@@ -59,7 +61,7 @@ export function RecipeList({
           <View style={styles.footer}>
             <AppText variant="caption" muted>Actualisation…</AppText>
           </View>
-        ) : null
+        ) : undefined
       }
       showsVerticalScrollIndicator={false}
     />

@@ -9,6 +9,7 @@ type ShoppingState = {
   items: ShoppingItem[];
   addRecipe: (recipe: Recipe, servings: number) => void;
   addIngredient: (ingredient: Ingredient) => void;
+  updateItem: (itemId: string, ingredient: Ingredient) => boolean;
   toggleItem: (itemId: string) => void;
   removeChecked: () => void;
   clearAll: () => void;
@@ -61,6 +62,19 @@ export const useShoppingStore = create<ShoppingState>()(
             },
           ],
         })),
+      updateItem: (itemId, ingredient) => {
+        let updated = false;
+        set(state => ({
+          items: state.items.map(item => {
+            if (item.id !== itemId) {
+              return item;
+            }
+            updated = true;
+            return { ...item, ingredient };
+          }),
+        }));
+        return updated;
+      },
       toggleItem: itemId =>
         set(state => ({
           items: state.items.map(item =>

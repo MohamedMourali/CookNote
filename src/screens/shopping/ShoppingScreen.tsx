@@ -24,11 +24,6 @@ import {
 import { useTheme } from '../../theme/ThemeContext';
 import type { Ingredient, ShoppingItem } from '../../types';
 
-type ShoppingSection = {
-  title: string;
-  data: ShoppingItem[];
-};
-
 export function ShoppingScreen() {
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -37,12 +32,14 @@ export function ShoppingScreen() {
   const toggleItem = useShoppingStore(state => state.toggleItem);
   const removeChecked = useShoppingStore(state => state.removeChecked);
   const removeItem = useShoppingStore(state => state.removeItem);
+  const updateItem = useShoppingStore(state => state.updateItem);
   const clearAll = useShoppingStore(state => state.clearAll);
   const addIngredient = useShoppingStore(state => state.addIngredient);
   const [isAdding, setIsAdding] = useState(false);
   const [name, setName] = useState('');
   const [quantity, setQuantity] = useState('1');
   const [unit, setUnit] = useState('pièce');
+  const [editingItemId, setEditingItemId] = useState<string | null>(null);
   const { checked: checkedCount, total: totalCount } = getShoppingCounts(items);
 
   const sections = useMemo(() => {
@@ -60,7 +57,23 @@ export function ShoppingScreen() {
     }));
   }, [items]);
 
-  const addManualItem = () => {
+  const openAddItem = () => {
+    setEditingItemId(null);
+    setName('');
+    setQuantity('1');
+    setUnit('pièce');
+    setIsAdding(true);
+  };
+
+  const openEditItem = (item: ShoppingItem) => {
+    setEditingItemId(item.id);
+    setName(item.ingredient.name);
+    setQuantity(String(item.ingredient.quantity));
+    setUnit(item.ingredient.unit);
+    setIsAdding(true);
+  };
+
+  const saveItem = () => {
     const parsedQuantity = Number(quantity.replace(',', '.'));
     if (!name.trim() || !Number.isFinite(parsedQuantity) || parsedQuantity < 0) {
       Alert.alert('Vérifie l’ingrédient', 'Ajoute un nom et une quantité valide.');
@@ -72,11 +85,16 @@ export function ShoppingScreen() {
       quantity: parsedQuantity,
       unit: unit.trim(),
     };
-    addIngredient(ingredient);
-    setName('');
-    setQuantity('1');
-    setUnit('pièce');
+    if (editingItemId) {
+      if (!updateItem(editingItemId, ingredient)) {
+        Alert.alert('Modification impossible', 'Cet article n’existe plus.');
+        return;
+      }
+    } else {
+      addIngredient(ingredient);
+    }
     setIsAdding(false);
+    setEditingItemId(null);
   };
 
   const confirmClear = () => {
@@ -98,7 +116,7 @@ export function ShoppingScreen() {
         title={`${checkedCount} / ${totalCount} achetés`}
         subtitle="Coche au fur et à mesure."
         rightLabel="+ Ajouter"
-        onRightPress={() => setIsAdding(true)}
+        onRightPress={openAddItem}
       />
       {items.length > 0 ? (
         <View style={styles.actions}>
@@ -127,7 +145,7 @@ export function ShoppingScreen() {
             title="Ta liste est vide"
             message="Ajoute les ingrédients depuis une recette ou crée un article manuellement."
             actionLabel="Ajouter un article"
-            onAction={() => setIsAdding(true)}
+            onAction={openAddItem}
           />
         }
         renderSectionHeader={({ section }) => (
@@ -141,18 +159,27 @@ export function ShoppingScreen() {
         )}
         renderItem={({ item }) => (
           <View style={styles.itemRow}>
-            <IngredientItem
-              ingredient={item.ingredient}
-              checked={item.checked}
-              onToggle={() => toggleItem(item.id)}
+            <View style={styles.ingredientContent}>
+              <IngredientItem
+                ingredient={item.ingredient}
+                checked={item.checked}
+                onToggle={() => toggleItem(item.id)}
+              />
+            </View>
+            <AppButton
+              label="Modifier"
+              compact
+              variant="secondary"
+              accessibilityLabel={`Modifier ${item.ingredient.name}`}
+              onPress={() => openEditItem(item)}
             />
-          <AppButton
-            label="×"
-            compact
-            variant="quiet"
-            accessibilityLabel={`Supprimer ${item.ingredient.name}`}
-            onPress={() => removeItem(item.id)}
-          />
+            <AppButton
+              label="×"
+              compact
+              variant="quiet"
+              accessibilityLabel={`Supprimer ${item.ingredient.name}`}
+              onPress={() => removeItem(item.id)}
+            />
           </View>
         )}
       />
@@ -166,7 +193,9 @@ export function ShoppingScreen() {
         <View style={styles.modalBackdrop}>
           <View style={[styles.modal, { backgroundColor: palette.surface }]}>
             <View style={styles.modalHeading}>
-              <AppText variant="title">Ajouter un article</AppText>
+              <AppText variant="title">
+                {editingItemId ? 'Modifier un article' : 'Ajouter un article'}
+              </AppText>
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Fermer"
@@ -190,17 +219,20 @@ export function ShoppingScreen() {
                 value={quantity}
                 onChangeText={setQuantity}
                 keyboardType="decimal-pad"
-                style={styles.quantityInput}
+                containerStyle={styles.quantityInput}
               />
               <AppInput
                 label="Unité"
                 value={unit}
                 onChangeText={setUnit}
                 placeholder="g, ml, pièce…"
-                style={styles.unitInput}
+                containerStyle={styles.unitInput}
               />
             </View>
-            <AppButton label="Ajouter à la liste" onPress={addManualItem} />
+            <AppButton
+              label={editingItemId ? 'Enregistrer' : 'Ajouter à la liste'}
+              onPress={saveItem}
+            />
           </View>
         </View>
       </Modal>
@@ -234,6 +266,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 3,
     gap: 8,
+  },
+  ingredientContent: {
+    flex: 1,
+    minWidth: 0,
   },
   modalBackdrop: {
     flex: 1,

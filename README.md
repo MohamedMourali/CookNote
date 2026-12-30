@@ -1,113 +1,103 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# CookNote
 
-# Getting Started
+CookNote est une application mobile Android de recettes construite avec React Native CLI et TypeScript strict. Elle conserve localement les comptes, les recettes personnelles, les favoris, la liste de courses et le carnet de cuisine.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Fonctionnalités
 
-## Step 1: Start Metro
+- Inscription, connexion et déconnexion locales; les mots de passe sont dérivés avec PBKDF2 et ne sont jamais enregistrés en clair.
+- Catalogue embarqué de 20 recettes, recherche avec debounce, filtres par catégorie, difficulté et durée, et recette du jour.
+- Détails des recettes, étapes, adaptation des quantités et ajout des ingrédients aux courses.
+- Création, modification, suppression et sauvegarde des recettes personnelles.
+- Liste de courses avec ajout manuel ou depuis une recette, modification, coche d’achat et suppression.
+- Carnet avec date, note, commentaire et photo; les entrées sont modifiables et supprimables.
+- Caméra VisionCamera, sélection depuis la galerie, stockage des photos dans les fichiers privés de l’application et scanner de QR Codes `cooknote://recipe/{id}`.
+- Profil modifiable et thème clair, sombre ou système.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Technologies et architecture
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- React Native CLI 0.89, React 19 et TypeScript strict.
+- React Navigation, Zustand et MMKV.
+- VisionCamera 5 avec le module de scan de codes-barres; React Native Image Picker et React Native FS.
+- Atomic Design pour les composants d’interface.
 
-```sh
-# Using npm
+```text
+assets/data/       Catalogue JSON local
+assets/brand/      Source vectorielle de l’identité CookNote
+src/components/    Atomes, molécules, organismes et templates
+src/screens/       Écrans d’authentification, recettes, courses, carnet et profil
+src/navigation/    Navigation typée et contrôle de session
+src/repositories/  Accès au catalogue local
+src/services/      Stockage des photos
+src/store/         Authentification et états persistés MMKV
+src/theme/         Thèmes clair et sombre
+src/utils/         Validation, formatage et calcul des portions
+__tests__/         Tests des utilitaires et des stores
+android/           Configuration native, permissions, icône et splash
+```
+
+## Prérequis Android
+
+- Windows 10/11, Node.js 22.11 ou supérieur et npm.
+- JDK 17.
+- Android Studio avec Android SDK, Android SDK Platform correspondant au `compileSdk` du projet, Android Build Tools, NDK indiqué dans `android/build.gradle` et Android Platform Tools.
+- Un émulateur ou un téléphone Android avec le débogage USB activé.
+
+Android Studio installe les composants SDK. Vérifie que `ANDROID_HOME` pointe vers le dossier du SDK et que `platform-tools` est dans le `PATH`; `adb devices` doit afficher l’appareil connecté. Dans cet environnement de développement, le SDK et `adb` n’étaient pas détectés, donc le build Android et le test sur appareil restent à confirmer.
+
+## Installation
+
+À la racine du dépôt, dans PowerShell :
+
+```powershell
+npm ci
+```
+
+## Vérifications
+
+```powershell
+npx tsc --noEmit
+npm run lint
+npm test -- --runInBand
+```
+
+Les tests utilisent des substituts en mémoire pour MMKV et le module cryptographique natif : ils vérifient les flux des stores et la sérialisation, mais ne remplacent pas un test sur téléphone des modules natifs.
+
+## Démarrer l’application
+
+Dans un premier terminal :
+
+```powershell
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
+Dans un second terminal, avec un émulateur ouvert ou un téléphone connecté :
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+```powershell
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
+## Générer l’APK de débogage
 
-New apps use Swift Package Manager (SPM) for iOS dependencies. `init` sets this up for you, so you do not need CocoaPods or `pod install`.
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+```powershell
+cd android
+.\gradlew.bat assembleDebug
 ```
 
-When you add or remove a native library, the next iOS build picks up the change. To refresh the Swift Package Manager setup by hand, run:
+L’APK est normalement créé dans `android/app/build/outputs/apk/debug/app-debug.apk`. Cette compilation n’a pas encore été confirmée dans l’environnement actuel, faute de SDK Android détecté.
 
-```sh
-npx react-native spm update
-```
+## Permissions et fonctionnement hors ligne
 
-If `init` printed a warning that the Swift Package Manager setup failed, run this command in the project folder, then try again:
+- La permission caméra est déclarée dans le manifeste principal et demandée au moment d’utiliser la caméra ou le scanner.
+- La galerie utilise le sélecteur système Android; aucune permission générale de lecture du stockage n’est ajoutée.
+- La permission Internet est limitée au manifeste `android/app/src/debug/AndroidManifest.xml`, pour le serveur Metro en débogage. Le manifeste principal n’autorise pas l’accès Internet.
+- Le catalogue est livré avec l’application; aucune API, aucun backend et aucun compte cloud ne sont requis.
+- MMKV stocke les données locales. Les images choisies ou prises sont copiées dans le répertoire privé de l’application. La désinstallation de l’application supprime ces données.
+- La désactivation de sauvegarde Android est conservée (`allowBackup=false`). Le stockage local n’est pas présenté comme un coffre chiffré : la protection cryptographique concerne les mots de passe.
 
-```sh
-npx react-native spm add --deintegrate
-```
+## Limitations connues
 
-#### Using CocoaPods instead
-
-To create a new app with CocoaPods, add `--skip-spm` to the `init` command:
-
-```sh
-npx @react-native-community/cli@latest init MyApp --skip-spm
-```
-
-To switch an existing app from Swift Package Manager to CocoaPods, run:
-
-```sh
-npx react-native spm deinit
-bundle install
-cd ios && bundle exec pod install
-```
-
-With CocoaPods, run `bundle exec pod install` again each time you update your native dependencies. For more information, see the [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- L’accès caméra, le scan QR, le stockage durable des photos et la compilation APK nécessitent une validation sur Android réel; ils n’ont pas été testés sur appareil dans cet environnement.
+- Les QR Codes reconnus doivent contenir un identifiant local au format `cooknote://recipe/{id}`.
+- Les mises à jour de dépendances disponibles ne sont pas appliquées automatiquement : certaines sont majeures et doivent être évaluées séparément pour compatibilité avec React Native.
+- `npm audit --omit=dev` signale actuellement quatre vulnérabilités modérées transitives dans la chaîne d’outils du générateur Bootsplash. La correction automatique proposée impose un changement majeur de Bootsplash; elle n’a pas été appliquée sans validation de compatibilité.
+- Le lint peut afficher des avertissements de style non bloquants.
